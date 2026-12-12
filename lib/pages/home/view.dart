@@ -78,7 +78,7 @@ class _HomePageState extends CommonPageState<HomePage>
       children: [
         if (!_mainController.useSideBar && MediaQuery.isPortraitOf(context))
           customAppBar(),
-        tabBar,
+        Row(children: [Expanded(child: tabBar), IconButton(tooltip: '星涟视频流', onPressed: () => Get.toNamed('/xinglian'), icon: const Icon(Icons.play_circle_outline))]),
         Expanded(
           child: onBuild(
             tabBarView(

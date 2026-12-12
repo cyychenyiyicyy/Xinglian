@@ -52,6 +52,11 @@ class _MainAppState extends PopScopeState<MainApp>
     }
     if (!Platform.isMacOS) {
       PiliScheme.init();
+      if (Platform.isAndroid) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && ModalRoute.of(context)?.isCurrent == true) Get.toNamed('/xinglian');
+        });
+      }
     }
   }
 

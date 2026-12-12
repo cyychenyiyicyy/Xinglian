@@ -1,0 +1,52 @@
+name: 星涟 Android
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: pubspec.yaml
+          channel: stable
+          cache: true
+      - name: Prepare Flutter and dependencies
+        shell: pwsh
+        run: ./lib/scripts/patch.ps1 android
+      - name: Build Android preview
+        run: |
+          flutter build apk --release --split-per-abi --no-pub --build-name=0.1.0 --build-number=$GITHUB_RUN_NUMBER --dart-define=pili.name=0.1.0 --dart-define=pili.time=$(date +%s) --dart-define=pili.hash=$GITHUB_SHA
+          mkdir release
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            arch=$(basename "$apk" -release.apk)
+            cp "$apk" "release/Xinglian-${arch#app-}.apk"
+          done
+          cd release
+          sha256sum *.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: release/
+          if-no-files-found: error
+  publish:
+    needs: android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+          path: release
+      - name: Publish APKs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v0.1.0-preview.$GITHUB_RUN_NUMBER" release/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "星涟 · Android 预览 $GITHUB_RUN_NUMBER" --notes "手机和平板通常选择 arm64-v8a。此预览使用构建机临时签名，后续版本可能需要卸载重装。基于 PiliPlus，源码及 GPLv3 许可证随本标签提供。"

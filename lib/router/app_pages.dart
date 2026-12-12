@@ -30,6 +30,7 @@ import 'package:PiliPlus/pages/later_search/view.dart';
 import 'package:PiliPlus/pages/live_dm_block/view.dart';
 import 'package:PiliPlus/pages/live_room/view.dart';
 import 'package:PiliPlus/pages/login/view.dart';
+import 'package:PiliPlus/pages/xinglian/feed.dart';
 import 'package:PiliPlus/pages/main/view.dart';
 import 'package:PiliPlus/pages/main_reply/view.dart';
 import 'package:PiliPlus/pages/match_info/view.dart';
@@ -138,6 +139,7 @@ class Routes {
     // 系统消息
     GetPage(name: '/sysMsg', page: () => const SysMsgPage()),
     // 登录页面
+    GetPage(name: '/xinglian', page: () => const XinglianFeed()),
     GetPage(name: '/loginPage', page: () => const LoginPage()),
     // 用户动态
     GetPage(name: '/memberDynamics', page: () => const MemberDynamicsPage()),

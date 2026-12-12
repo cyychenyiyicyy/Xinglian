@@ -1,3 +1,19 @@
+# 星涟 · Xinglian
+
+Android 手机与平板上的第三方哔哩哔哩客户端。打开后上下滑动浏览热门投稿，轻触画面暂停或继续。右上角可以搜索，左上角进入完整首页。宽屏布局将标题与互动按钮放在视频旁。
+
+点赞、收藏夹、评论、弹幕、投币、关注、历史、动态及账号管理沿用 PiliPlus 的接口与页面。首次互动可进入登录。功能可用性取决于账号权限、平台接口和地区。
+
+## 安装
+
+在 [Releases](https://github.com/cyychenyiyicyy/Xinglian/releases) 下载对应架构的 APK。近年的 Android 手机和平板通常使用 arm64-v8a。预览包使用 Actions 构建机临时签名，升级可能需要卸载重装。
+
+## 来源与构建
+
+本项目基于 [PiliPlus](https://github.com/bggRGjQaUbCoE/PiliPlus) 提交 217fb54f，沿用 GNU GPLv3。星涟新增竖滑首页、宽屏观看布局、应用标识和 Android 发布流程。每个 Release 标签都包含该版本源码。构建使用仓库锁定的 Flutter SDK，运行 Actions 中的「星涟 Android」工作流。以下保留上游项目说明。
+
+---
+
 <div align="center">
     <img width="200" height="200" src="assets/images/logo/logo.png">
 </div>

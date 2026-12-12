@@ -432,7 +432,7 @@ class VideoDetailController extends GetxController
     tabCtr = TabController(
       length: 2,
       vsync: this,
-      initialIndex: Pref.defaultShowComment || args.containsKey(rootRpIdKey)
+      initialIndex: args['openComments'] == true || Pref.defaultShowComment || args.containsKey(rootRpIdKey)
           ? 1
           : 0,
     );
